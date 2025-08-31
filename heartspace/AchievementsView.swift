@@ -11,14 +11,9 @@ struct AchievementsView: View {
     @Environment(\.dismiss) private var dismiss
     @EnvironmentObject var dataManager: DataManager
     
-    private let achievements = [
-        Achievement(title: "First Week", description: "7 days of no contact", daysRequired: 7, icon: "1.circle.fill", color: Color.blue),
-        Achievement(title: "Two Weeks", description: "14 days of no contact", daysRequired: 14, icon: "2.circle.fill", color: Color.green),
-        Achievement(title: "One Month", description: "30 days of no contact", daysRequired: 30, icon: "3.circle.fill", color: Color.orange),
-        Achievement(title: "Two Months", description: "60 days of no contact", daysRequired: 60, icon: "4.circle.fill", color: Color.purple),
-        Achievement(title: "Three Months", description: "90 days of no contact", daysRequired: 90, icon: "5.circle.fill", color: Color.red),
-        Achievement(title: "Half Year", description: "180 days of no contact", daysRequired: 180, icon: "6.circle.fill", color: Color.pink),
-        Achievement(title: "Full Year", description: "365 days of no contact", daysRequired: 365, icon: "star.fill", color: Color.yellow)
+    private let achievementColors: [Color] = [
+        Color.blue, Color.green, Color.orange, Color.purple, 
+        Color.red, Color.pink, Color.yellow
     ]
     
     var body: some View {
@@ -65,10 +60,11 @@ struct AchievementsView: View {
                                 .foregroundColor(Color(red: 0.122, green: 0.227, blue: 0.278)) // #1F3A47
                             
                             LazyVStack(spacing: 16) {
-                                ForEach(achievements, id: \.title) { achievement in
+                                ForEach(Array(dataManager.milestones.enumerated()), id: \.element.objectID) { index, milestone in
                                     AchievementRowView(
-                                        achievement: achievement,
-                                        currentDays: dataManager.getNoContactDays()
+                                        milestone: milestone,
+                                        currentDays: dataManager.getNoContactDays(),
+                                        color: achievementColors[index % achievementColors.count]
                                     )
                                 }
                             }
@@ -96,36 +92,35 @@ struct AchievementsView: View {
     }
 }
 
-struct Achievement {
-    let title: String
-    let description: String
-    let daysRequired: Int
-    let icon: String
-    let color: Color
-}
+
 
 struct AchievementRowView: View {
-    let achievement: Achievement
+    let milestone: Milestone
     let currentDays: Int
+    let color: Color
     
     var isUnlocked: Bool {
-        currentDays >= achievement.daysRequired
+        milestone.isUnlocked
+    }
+    
+    var description: String {
+        "\(milestone.daysRequired) days of no contact"
     }
     
     var body: some View {
         HStack(spacing: 16) {
-            Image(systemName: achievement.icon)
+            Image(systemName: milestone.icon ?? "star.fill")
                 .font(.title2)
-                .foregroundColor(isUnlocked ? achievement.color : .gray.opacity(0.5))
+                .foregroundColor(isUnlocked ? color : .gray.opacity(0.5))
                 .frame(width: 40, height: 40)
             
             VStack(alignment: .leading, spacing: 4) {
-                Text(achievement.title)
+                Text(milestone.title ?? "Unknown")
                     .font(.headline)
                     .fontWeight(.semibold)
                     .foregroundColor(isUnlocked ? Color(red: 0.122, green: 0.227, blue: 0.278) : .gray)
                 
-                Text(achievement.description)
+                Text(description)
                     .font(.subheadline)
                     .foregroundColor(.gray)
             }
@@ -133,18 +128,26 @@ struct AchievementRowView: View {
             Spacer()
             
             if isUnlocked {
-                Image(systemName: "checkmark.circle.fill")
-                    .font(.title2)
-                    .foregroundColor(.green)
+                VStack(alignment: .trailing, spacing: 2) {
+                    Image(systemName: "checkmark.circle.fill")
+                        .font(.title2)
+                        .foregroundColor(.green)
+                    
+                    if let unlockDate = milestone.unlockDate {
+                        Text(unlockDate, style: .date)
+                            .font(.caption2)
+                            .foregroundColor(.gray)
+                    }
+                }
             } else {
-                Text("\(achievement.daysRequired - currentDays) days left")
+                Text("\(Int(milestone.daysRequired) - currentDays) days left")
                     .font(.caption)
                     .foregroundColor(.gray)
                     .multilineTextAlignment(.trailing)
             }
         }
         .padding(16)
-        .background(isUnlocked ? achievement.color.opacity(0.1) : Color.gray.opacity(0.05))
+        .background(isUnlocked ? color.opacity(0.1) : Color.gray.opacity(0.05))
         .cornerRadius(16)
     }
 }

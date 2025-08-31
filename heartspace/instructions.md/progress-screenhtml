@@ -1,0 +1,257 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "warm-white": "#FFFEFB",
+        "border-color": "#E7DDD4",
+        "melon": "#FFA08E",
+        "tangerine": "#F1A46D",
+        "sunflower": "#F4D767",
+        "pistachio": "#A5D8B1",
+        "lagoon": "#7BD1CC",
+        "dark-blue": "#1F3A47",
+        "dock-bg": "#121416",
+        "dock-text": "#F6F7F8",
+        "accent-green": "#BFF460",
+        "alert-red": "#FF6A7F"
+      },
+      "fontFamily": {
+        "humanist": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ],
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>::-webkit-scrollbar { display: none;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+      body {
+        font-family: 'Inter', sans-serif !important;
+      }
+      
+      /* Preserve Font Awesome icons */
+      .fa, .fas, .far, .fal, .fab {
+        font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+      }
+    </style><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-gradient-to-br from-[#F7CBB2] to-[#D4EFE8] min-h-screen font-sans">
+    
+    <!-- Top Header -->
+    <header id="header" class="flex items-center justify-between p-4 pt-12">
+        <h1 class="text-xl font-bold text-dark-blue">Progress</h1>
+        <button id="achievements-btn" class="w-10 h-10 bg-warm-white rounded-full flex items-center justify-center shadow-sm border border-border-color">
+            <i class="fas fa-trophy text-sunflower text-lg"></i>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-progress" class="px-4 pb-24">
+        
+        <!-- Progress Ring Section -->
+        <section id="progress-ring-section" class="bg-warm-white rounded-3xl p-8 mb-6 shadow-sm border border-border-color">
+            <div class="flex items-center justify-center mb-6">
+                <div class="relative w-48 h-48">
+                    <svg class="w-48 h-48 transform -rotate-90" viewBox="0 0 192 192">
+                        <circle cx="96" cy="96" r="88" stroke="#E7DDD4" stroke-width="8" fill="none"></circle>
+                        <circle cx="96" cy="96" r="88" stroke="url(#gradient)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="392" class="transition-all duration-1000 ease-out">
+                        </circle>
+                        <defs>
+                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#A5D8B1"></stop>
+                                <stop offset="100%" stop-color="#7BD1CC"></stop>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <div class="text-5xl font-bold text-dark-blue mb-1">29%</div>
+                        <div class="text-sm font-medium text-gray-600">Moving On</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <p class="text-base text-gray-700 leading-relaxed font-medium">
+                    11 days. Every day adds distance. Every step forward is healing in motion.
+                </p>
+            </div>
+        </section>
+
+        <!-- Estimated Date Section -->
+        <section id="estimated-date-section" class="bg-warm-white rounded-3xl p-6 mb-6 shadow-sm border border-border-color">
+            <div class="text-center">
+                <p class="text-sm text-gray-600 mb-4">You're on track to move on by:</p>
+                <div class="bg-gradient-to-r from-pistachio to-lagoon text-white px-8 py-4 rounded-full inline-block">
+                    <span class="text-lg font-bold">September 23rd</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Current Stage Card -->
+        <section id="current-stage-card" class="bg-warm-white rounded-3xl p-6 mb-6 shadow-sm border border-border-color">
+            <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-sunflower rounded-full flex items-center justify-center flex-shrink-0">
+                    <i class="fas fa-star text-white text-lg"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-lg font-bold text-dark-blue mb-2">Emotional Instability • 10 days</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        This phase involves processing difficult emotions and learning to stabilize your emotional responses. It's normal to feel overwhelmed during this time.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Primary Action Button -->
+        <section id="timeline-action" class="mb-6">
+            <button id="view-timeline-btn" class="w-full bg-gradient-to-r from-melon to-tangerine text-white font-bold py-4 rounded-2xl shadow-lg">
+                <span class="text-lg">View Recovery Timeline</span>
+            </button>
+        </section>
+
+        <!-- Benefits List -->
+        <section id="benefits-section" class="bg-warm-white rounded-3xl p-6 shadow-sm border border-border-color">
+            <h3 class="text-lg font-bold text-dark-blue mb-6">Benefits of Your Journey</h3>
+            
+            <div class="space-y-5">
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-pistachio rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-heart text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark-blue mb-1">Emotional Healing</h4>
+                        <p class="text-sm text-gray-600">Time away allows your heart to heal and process emotions naturally</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-lagoon rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-brain text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark-blue mb-1">Mental Clarity</h4>
+                        <p class="text-sm text-gray-600">No contact helps clear your mind and gain perspective on the relationship</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-tangerine rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-seedling text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark-blue mb-1">Personal Growth</h4>
+                        <p class="text-sm text-gray-600">Focusing on yourself leads to improvement and self-discovery</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-melon rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-users text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark-blue mb-1">Healthier Relationships</h4>
+                        <p class="text-sm text-gray-600">Moving forward creates space for better relationships in your future</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start space-x-4">
+                    <div class="w-10 h-10 bg-sunflower rounded-full flex items-center justify-center flex-shrink-0">
+                        <i class="fas fa-leaf text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-dark-blue mb-1">Inner Peace</h4>
+                        <p class="text-sm text-gray-600">Letting go brings a sense of calm and emotional balance to your life</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="fixed bottom-4 left-4 right-4 bg-dock-bg rounded-2xl px-2 py-3 shadow-xl">
+        <div class="flex items-center justify-around">
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-home text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Home</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-tasks text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Tasks</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-users text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Community</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-book-open text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Resources</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // View Timeline button functionality
+        document.getElementById('view-timeline-btn').addEventListener('click', function() {
+            alert('Opening Recovery Timeline...');
+        });
+
+        // Achievements button functionality
+        document.getElementById('achievements-btn').addEventListener('click', function() {
+            alert('Opening Achievements...');
+        });
+
+        // Animate progress ring on load
+        window.addEventListener('load', function() {
+            const progressRing = document.querySelector('circle[stroke-dasharray="553"]');
+            const targetProgress = 29;
+            const circumference = 553;
+            const offset = circumference - (targetProgress / 100) * circumference;
+            
+            setTimeout(() => {
+                progressRing.style.strokeDashoffset = offset;
+            }, 500);
+        });
+    </script>
+
+
+</body></html>

@@ -7,6 +7,58 @@
 
 import SwiftUI
 import CoreData
+import UIKit
+
+// MARK: - Haptic Feedback Helper
+func triggerHapticFeedback(style: UIImpactFeedbackGenerator.FeedbackStyle = .medium) {
+    let impactFeedback = UIImpactFeedbackGenerator(style: style)
+    impactFeedback.impactOccurred()
+}
+
+// MARK: - Toast Notification
+struct ToastView: View {
+    let message: String
+    let type: ToastType
+    
+    enum ToastType {
+        case success, error, info
+        
+        var backgroundColor: Color {
+            switch self {
+            case .success: return Color(red: 0.647, green: 0.847, blue: 0.694) // #A5D8B1
+            case .error: return Color(red: 1.0, green: 0.416, blue: 0.498) // #FF6A7F
+            case .info: return Color(red: 0.482, green: 0.820, blue: 0.800) // #7BD1CC
+            }
+        }
+        
+        var icon: String {
+            switch self {
+            case .success: return "checkmark.circle.fill"
+            case .error: return "exclamationmark.triangle.fill"
+            case .info: return "info.circle.fill"
+            }
+        }
+    }
+    
+    var body: some View {
+        HStack(spacing: 12) {
+            Image(systemName: type.icon)
+                .font(.title3)
+                .foregroundColor(.white)
+            
+            Text(message)
+                .font(.subheadline)
+                .fontWeight(.medium)
+                .foregroundColor(.white)
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(type.backgroundColor)
+        .cornerRadius(25)
+        .shadow(radius: 4)
+        .transition(.move(edge: .top).combined(with: .opacity))
+    }
+}
 
 struct ContentView: View {
     @State private var hasCompletedOnboarding = false
@@ -106,10 +158,14 @@ struct OnboardingView: View {
                         .fontWeight(.semibold)
                     } else {
                         Button("Get Started") {
+                            // Trigger haptic feedback for milestone
+                            triggerHapticFeedback(style: .heavy)
+                            
                             // Create initial data when onboarding is completed
                             dataManager.createProfile(nickname: nil, breakupDate: Date().addingTimeInterval(-47 * 24 * 60 * 60))
                             dataManager.createNoContact(startDate: Date().addingTimeInterval(-47 * 24 * 60 * 60))
                             dataManager.createDefaultSettings()
+                            dataManager.createDefaultMilestones()
                             
                             // Create sample journal entries
                             dataManager.createJournalEntry(
@@ -191,7 +247,28 @@ struct HomeView: View {
     @State private var showSettings = false
     @State private var showAchievements = false
     @State private var showJournal = false
+    @State private var showKickList = false
+    @State private var showIckList = false
+    @State private var showRememberWhy = false
+    @State private var showProgress = false
+    @State private var showAIChat = false
+    @State private var showToast = false
+    @State private var toastMessage = ""
+    @State private var toastType: ToastView.ToastType = .success
     @EnvironmentObject var dataManager: DataManager
+    
+    private func showToast(_ message: String, type: ToastView.ToastType = .success) {
+        toastMessage = message
+        toastType = type
+        showToast = true
+        
+        // Auto-hide toast after 3 seconds
+        DispatchQueue.main.asyncAfter(deadline: .now() + 3) {
+            withAnimation(.easeInOut(duration: 0.3)) {
+                showToast = false
+            }
+        }
+    }
     
     var body: some View {
         ZStack {
@@ -211,6 +288,7 @@ struct HomeView: View {
                 VStack(spacing: 0) {
                     HStack {
                         Button(action: {
+                            triggerHapticFeedback(style: .light)
                             showSettings = true
                         }) {
                             Image(systemName: "gearshape.fill")
@@ -232,6 +310,7 @@ struct HomeView: View {
                         Spacer()
                         
                         Button(action: {
+                            triggerHapticFeedback(style: .light)
                             showAchievements = true
                         }) {
                             Image(systemName: "trophy.fill")
@@ -263,25 +342,22 @@ struct HomeView: View {
                 ScrollView {
                     VStack(spacing: 24) {
                         // No Contact Counter
-                        NoContactCounterView()
+                        NoContactCounterView(showToast: showToast)
                         
                         // Progress Bar
                         ProgressCardView()
                         
                         // Daily Pledge Card
-                        DailyPledgeCardView()
+                        DailyPledgeCardView(showToast: showToast)
                         
                         // Remember Why Card
-                        RememberWhyCardView()
+                        RememberWhyCardView(showRememberWhy: $showRememberWhy)
                         
                         // Action Buttons Grid
-                        ActionButtonsGridView(showJournal: $showJournal)
+                        ActionButtonsGridView(showJournal: $showJournal, showIckList: $showIckList, showProgress: $showProgress, showAIChat: $showAIChat)
                         
                         // Soothe Button
                         SootheButtonView(showModal: $showSootheModal)
-                        
-                        // Emergency Support Button
-                        EmergencySupportButtonView()
                     }
                     .padding(.horizontal, 20)
                     .padding(.top, 8)
@@ -306,10 +382,38 @@ struct HomeView: View {
         .sheet(isPresented: $showJournal) {
             JournalListView()
         }
+        .sheet(isPresented: $showIckList) {
+            IckListView()
+        }
+        .sheet(isPresented: $showRememberWhy) {
+            RememberWhyView()
+        }
+        .sheet(isPresented: $showProgress) {
+            ProgressView()
+        }
+        .sheet(isPresented: $showAIChat) {
+            AIChatSupportView()
+        }
         .onAppear {
             // Update the no-contact streak when view appears
             dataManager.updateNoContactStreak()
         }
+        .overlay(
+            // Toast Notification
+            VStack {
+                if showToast {
+                    ToastView(message: toastMessage, type: toastType)
+                        .onAppear {
+                            withAnimation(.easeInOut(duration: 0.3)) {
+                                showToast = true
+                            }
+                        }
+                }
+                Spacer()
+            }
+            .padding(.top, 100)
+            .zIndex(2)
+        )
     }
 }
 
@@ -317,6 +421,7 @@ struct HomeView: View {
 struct NoContactCounterView: View {
     @EnvironmentObject var dataManager: DataManager
     @State private var currentTime = Date()
+    let showToast: (String, ToastView.ToastType) -> Void
     
     let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
     
@@ -399,8 +504,10 @@ struct NoContactCounterView: View {
                         .foregroundColor(.gray)
                     
                     Button("Try Again") {
+                        triggerHapticFeedback(style: .medium)
                         dataManager.createNoContact(startDate: Date().addingTimeInterval(-47 * 24 * 60 * 60))
                         dataManager.updateNoContactStreak()
+                        showToast("Timer reset successfully! ⏰", .success)
                     }
                     .foregroundColor(Color("AccentColor"))
                     .padding(.horizontal, 20)
@@ -475,6 +582,8 @@ struct ProgressCardView: View {
 
 // MARK: - Remember Why Card
 struct RememberWhyCardView: View {
+    @Binding var showRememberWhy: Bool
+    
     var body: some View {
         HStack(spacing: 16) {
             Image(systemName: "heart.fill")
@@ -495,7 +604,8 @@ struct RememberWhyCardView: View {
                     .foregroundColor(.gray)
                 
                 Button("View Reasons →") {
-                    // Action to view reasons
+                    triggerHapticFeedback(style: .light)
+                    showRememberWhy = true
                 }
                 .font(.subheadline)
                 .fontWeight(.medium)
@@ -514,6 +624,9 @@ struct RememberWhyCardView: View {
 // MARK: - Action Buttons Grid
 struct ActionButtonsGridView: View {
     @Binding var showJournal: Bool
+    @Binding var showIckList: Bool
+    @Binding var showProgress: Bool
+    @Binding var showAIChat: Bool
     
     var body: some View {
         VStack(spacing: 16) {
@@ -522,7 +635,7 @@ struct ActionButtonsGridView: View {
                     title: "Support",
                     icon: "message.fill",
                     color: Color(red: 0.482, green: 0.820, blue: 0.800), // #7BD1CC
-                    action: { /* Support action */ }
+                    action: { showAIChat = true }
                 )
                 
                 ActionButton(
@@ -535,17 +648,17 @@ struct ActionButtonsGridView: View {
             
             HStack(spacing: 16) {
                 ActionButton(
-                    title: "Text My Ex",
-                    icon: "message.fill",
+                    title: "Progress",
+                    icon: "chart.line.uptrend.xyaxis",
                     color: Color(red: 0.945, green: 0.643, blue: 0.427), // #F1A46D
-                    action: { /* Text My Ex action */ }
+                    action: { showProgress = true }
                 )
                 
                 ActionButton(
                     title: "Ick List",
                     icon: "list.bullet",
                     color: Color(red: 1.0, green: 0.627, blue: 0.557), // #FFA08E
-                    action: { /* Ick List action */ }
+                    action: { showIckList = true }
                 )
             }
         }
@@ -559,7 +672,10 @@ struct ActionButton: View {
     let action: () -> Void
     
     var body: some View {
-        Button(action: action) {
+        Button(action: {
+            triggerHapticFeedback(style: .light)
+            action()
+        }) {
             VStack(spacing: 12) {
                 Image(systemName: icon)
                     .font(.title2)
@@ -588,6 +704,7 @@ struct SootheButtonView: View {
     
     var body: some View {
         Button(action: {
+            triggerHapticFeedback(style: .medium)
             showModal = true
         }) {
             HStack(spacing: 12) {
@@ -616,46 +733,37 @@ struct SootheButtonView: View {
     }
 }
 
-// MARK: - Emergency Support Button
-struct EmergencySupportButtonView: View {
-    var body: some View {
-        Button(action: {
-            // Emergency support action
-        }) {
-            HStack(spacing: 12) {
-                Image(systemName: "exclamationmark.triangle.fill")
-                    .font(.title2)
-                    .foregroundColor(.white)
-                
-                Text("Emergency Support")
-                    .font(.title3)
-                    .fontWeight(.bold)
-                    .foregroundColor(.white)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 16)
-            .background(Color(red: 1.0, green: 0.416, blue: 0.498)) // #FF6A7F
-            .cornerRadius(16)
-            .shadow(radius: 4)
-        }
-    }
-}
+
 
 // MARK: - Bottom Navigation
 struct BottomNavigationView: View {
     @State private var selectedTab = 0
+    @State private var showProgress = false
+    @State private var showResources = false
     
     var body: some View {
         HStack(spacing: 0) {
             ForEach(0..<4) { index in
                 Button(action: {
+                    triggerHapticFeedback(style: .light)
                     selectedTab = index
+                    if index == 1 { // Progress tab
+                        showProgress = true
+                    } else if index == 3 { // Resources tab
+                        showResources = true
+                    }
                 }) {
-                    Image(systemName: tabIcon(for: index))
-                        .font(.title2)
-                        .foregroundColor(selectedTab == index ? Color(red: 0.749, green: 0.953, blue: 0.376) : Color.white) // #BFF460
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 12)
+                    VStack(spacing: 4) {
+                        Image(systemName: tabIcon(for: index))
+                            .font(.title2)
+                            .foregroundColor(selectedTab == index ? Color(red: 0.749, green: 0.953, blue: 0.376) : Color.white) // #BFF460
+                        
+                        Text(tabLabel(for: index))
+                            .font(.caption2)
+                            .foregroundColor(selectedTab == index ? Color(red: 0.749, green: 0.953, blue: 0.376) : Color.white) // #BFF460
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
                 }
             }
         }
@@ -665,6 +773,12 @@ struct BottomNavigationView: View {
         .cornerRadius(16)
         .padding(.horizontal, 16)
         .padding(.bottom, 16)
+        .sheet(isPresented: $showProgress) {
+            ProgressView()
+        }
+        .sheet(isPresented: $showResources) {
+            ResourcesView()
+        }
     }
     
     private func tabIcon(for index: Int) -> String {
@@ -674,6 +788,16 @@ struct BottomNavigationView: View {
         case 2: return "person.3.fill"
         case 3: return "book.fill"
         default: return "house.fill"
+        }
+    }
+    
+    private func tabLabel(for index: Int) -> String {
+        switch index {
+        case 0: return "Home"
+        case 1: return "Progress"
+        case 2: return "Community"
+        case 3: return "Resources"
+        default: return "Home"
         }
     }
 }
@@ -774,6 +898,7 @@ struct SootheOptionButton: View {
 struct DailyPledgeCardView: View {
     @EnvironmentObject var dataManager: DataManager
     @State private var showError = false
+    let showToast: (String, ToastView.ToastType) -> Void
     
     var body: some View {
         VStack(spacing: 16) {
@@ -801,7 +926,9 @@ struct DailyPledgeCardView: View {
                 Spacer()
                 
                 Button(action: {
+                    triggerHapticFeedback(style: .light)
                     dataManager.markPledgeCompleted()
+                    showToast("Pledge completed! 🌟", .success)
                 }) {
                     Image(systemName: dataManager.isPledgeCompletedToday() ? "checkmark.circle.fill" : "circle")
                         .font(.title2)

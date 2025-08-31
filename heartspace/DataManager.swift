@@ -17,6 +17,9 @@ class DataManager: ObservableObject {
     @Published var noContact: NoContact?
     @Published var appSettings: AppSettings?
     @Published var journalEntries: [JournalEntry] = []
+    @Published var kickListItems: [KickListItem] = []
+    @Published var milestones: [Milestone] = []
+    @Published var chatMessages: [ChatMessage] = []
     
     private let persistenceController = PersistenceController.shared
     
@@ -98,6 +101,10 @@ class DataManager: ObservableObject {
         noContact.currentStreakDays = Int32(days)
         
         saveContext()
+        
+        // Check and unlock milestones
+        checkAndUnlockMilestones()
+        
         loadData()
     }
     
@@ -264,6 +271,96 @@ class DataManager: ObservableObject {
         }
     }
     
+    // MARK: - Milestone Management (D-003)
+    func createDefaultMilestones() {
+        let context = persistenceController.container.viewContext
+        
+        // Check if milestones already exist
+        let milestoneRequest: NSFetchRequest<Milestone> = Milestone.fetchRequest()
+        do {
+            let existingMilestones = try context.fetch(milestoneRequest)
+            if !existingMilestones.isEmpty { return }
+        } catch {
+            print("Error checking existing milestones: \(error)")
+            return
+        }
+        
+        let milestoneData = [
+            (title: "First Week", daysRequired: 7, icon: "1.circle.fill"),
+            (title: "Two Weeks", daysRequired: 14, icon: "2.circle.fill"),
+            (title: "One Month", daysRequired: 30, icon: "3.circle.fill"),
+            (title: "Two Months", daysRequired: 60, icon: "4.circle.fill"),
+            (title: "Three Months", daysRequired: 90, icon: "5.circle.fill"),
+            (title: "Half Year", daysRequired: 180, icon: "6.circle.fill"),
+            (title: "Full Year", daysRequired: 365, icon: "star.fill")
+        ]
+        
+        for data in milestoneData {
+            let milestone = Milestone(context: context)
+            milestone.title = data.title
+            milestone.daysRequired = Int32(data.daysRequired)
+            milestone.icon = data.icon
+            milestone.isUnlocked = false
+            milestone.unlockDate = nil
+        }
+        
+        saveContext()
+    }
+    
+    func checkAndUnlockMilestones() {
+        let currentDays = getNoContactDays()
+        let context = persistenceController.container.viewContext
+        
+        let milestoneRequest: NSFetchRequest<Milestone> = Milestone.fetchRequest()
+        milestoneRequest.predicate = NSPredicate(format: "isUnlocked == NO AND daysRequired <= %d", currentDays)
+        
+        do {
+            let milestonesToUnlock = try context.fetch(milestoneRequest)
+            for milestone in milestonesToUnlock {
+                milestone.isUnlocked = true
+                milestone.unlockDate = Date()
+            }
+            
+            if !milestonesToUnlock.isEmpty {
+                saveContext()
+                // Could add haptic feedback here
+            }
+        } catch {
+            print("Error checking milestones: \(error)")
+        }
+    }
+    
+    func getUnlockedMilestones() -> [Milestone] {
+        let context = persistenceController.container.viewContext
+        let milestoneRequest: NSFetchRequest<Milestone> = Milestone.fetchRequest()
+        milestoneRequest.predicate = NSPredicate(format: "isUnlocked == YES")
+        milestoneRequest.sortDescriptors = [NSSortDescriptor(keyPath: \Milestone.daysRequired, ascending: true)]
+        
+        do {
+            return try context.fetch(milestoneRequest)
+        } catch {
+            print("Error fetching unlocked milestones: \(error)")
+            return []
+        }
+    }
+    
+    func getAllMilestones() -> [Milestone] {
+        let context = persistenceController.container.viewContext
+        let milestoneRequest: NSFetchRequest<Milestone> = Milestone.fetchRequest()
+        milestoneRequest.sortDescriptors = [NSSortDescriptor(keyPath: \Milestone.daysRequired, ascending: true)]
+        
+        do {
+            return try context.fetch(milestoneRequest)
+        } catch {
+            print("Error fetching all milestones: \(error)")
+            return []
+        }
+    }
+    
+    private func loadMilestones() {
+        milestones = getAllMilestones()
+    }
+    
     // MARK: - Helper Methods
     func getNoContactDuration() -> TimeInterval {
         guard let noContact = noContact,
@@ -344,6 +441,23 @@ class DataManager: ObservableObject {
         
         // Load Journal Entries
         loadJournalEntries()
+        
+        // Load Milestones
+        loadMilestones()
+        
+        // Create default milestones if none exist
+        if milestones.isEmpty {
+            createDefaultMilestones()
+            loadMilestones()
+        }
+        
+        // Load Chat Messages
+        loadChatMessages()
+        
+        // Create welcome message if no chat history exists
+        if chatMessages.isEmpty {
+            createWelcomeMessage()
+        }
     }
     
     private func saveContext() {
@@ -356,6 +470,100 @@ class DataManager: ObservableObject {
                 let nsError = error as NSError
                 print("Error saving context: \(nsError), \(nsError.userInfo)")
             }
+        }
+    }
+    
+    // MARK: - Chat Management (D-010)
+    func loadChatMessages() {
+        let context = persistenceController.container.viewContext
+        let chatRequest: NSFetchRequest<ChatMessage> = ChatMessage.fetchRequest()
+        chatRequest.sortDescriptors = [NSSortDescriptor(keyPath: \ChatMessage.timestamp, ascending: true)]
+        
+        do {
+            chatMessages = try context.fetch(chatRequest)
+        } catch {
+            print("Error fetching chat messages: \(error)")
+            chatMessages = []
+        }
+    }
+    
+    func createWelcomeMessage() {
+        let context = persistenceController.container.viewContext
+        let welcomeMessage = ChatMessage(context: context)
+        welcomeMessage.content = "Hi! I'm here to support you on your healing journey. How are you feeling today?"
+        welcomeMessage.isFromUser = false
+        welcomeMessage.timestamp = Date()
+        
+        saveContext()
+        loadChatMessages()
+    }
+    
+    func addUserMessage(_ content: String) {
+        let context = persistenceController.container.viewContext
+        let userMessage = ChatMessage(context: context)
+        userMessage.content = content
+        userMessage.isFromUser = true
+        userMessage.timestamp = Date()
+        
+        saveContext()
+        loadChatMessages()
+        
+        // Generate AI response after a short delay
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
+            self.generateAIResponse(to: content)
+        }
+    }
+    
+    func generateAIResponse(to userMessage: String) {
+        let context = persistenceController.container.viewContext
+        let aiMessage = ChatMessage(context: context)
+        
+        // Simple AI responses based on keywords
+        let response = generateResponseForMessage(userMessage)
+        aiMessage.content = response
+        aiMessage.isFromUser = false
+        aiMessage.timestamp = Date()
+        
+        saveContext()
+        loadChatMessages()
+    }
+    
+    private func generateResponseForMessage(_ message: String) -> String {
+        let lowercased = message.lowercased()
+        
+        if lowercased.contains("sad") || lowercased.contains("depressed") || lowercased.contains("down") {
+            return "I'm sorry you're feeling this way. It's completely normal to feel sad during a breakup. Remember, healing isn't linear - it's okay to have bad days. What's one small thing you could do today to take care of yourself?"
+        } else if lowercased.contains("angry") || lowercased.contains("mad") || lowercased.contains("furious") {
+            return "Your anger is valid and it's okay to feel it. Anger often masks deeper feelings like hurt or disappointment. Try to acknowledge your feelings without judgment. Have you tried writing down what you're angry about?"
+        } else if lowercased.contains("miss") || lowercased.contains("lonely") || lowercased.contains("alone") {
+            return "Missing someone is natural, even when you know the relationship wasn't right. Loneliness can be really hard. Remember that being alone doesn't mean you're not worthy of love. What activities used to bring you joy before the relationship?"
+        } else if lowercased.contains("miss") || lowercased.contains("lonely") || lowercased.contains("alone") {
+            return "Missing someone is natural, even when you know the relationship wasn't right. Loneliness can be really hard. Remember that being alone doesn't mean you're not worthy of love. What activities used to bring you joy before the relationship?"
+        } else if lowercased.contains("contact") || lowercased.contains("text") || lowercased.contains("call") {
+            return "The urge to reach out is strong, I know. But remember why you started this journey. Every day of no contact is a step toward healing. You're stronger than you think. What would you tell a friend in your situation?"
+        } else if lowercased.contains("progress") || lowercased.contains("better") || lowercased.contains("healing") {
+            return "That's wonderful to hear! Healing takes time and you're doing great. Celebrate these small victories - they add up. What do you think has helped you the most so far?"
+        } else if lowercased.contains("help") || lowercased.contains("advice") || lowercased.contains("what") {
+            return "I'm here to listen and support you. Sometimes just talking about what's on your mind can help. What's been the hardest part of your day?"
+        } else {
+            return "Thank you for sharing that with me. I'm here to listen and support you. How are you really feeling right now?"
+        }
+    }
+    
+    func clearChatHistory() {
+        let context = persistenceController.container.viewContext
+        let chatRequest: NSFetchRequest<ChatMessage> = ChatMessage.fetchRequest()
+        
+        do {
+            let messages = try context.fetch(chatRequest)
+            for message in messages {
+                context.delete(message)
+            }
+            saveContext()
+            loadChatMessages()
+            createWelcomeMessage()
+        } catch {
+            print("Error clearing chat history: \(error)")
         }
     }
 }

@@ -1,0 +1,246 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "warm-white": "#FFFEFB",
+        "border-color": "#E7DDD4",
+        "melon": "#FFA08E",
+        "tangerine": "#F1A46D",
+        "sunflower": "#F4D767",
+        "pistachio": "#A5D8B1",
+        "lagoon": "#7BD1CC",
+        "dark-blue": "#1F3A47",
+        "dock-bg": "#121416",
+        "dock-text": "#F6F7F8",
+        "accent-green": "#BFF460",
+        "alert-red": "#FF6A7F"
+      },
+      "fontFamily": {
+        "humanist": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ],
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>::-webkit-scrollbar { display: none;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+      body {
+        font-family: 'Inter', sans-serif !important;
+      }
+      
+      /* Preserve Font Awesome icons */
+      .fa, .fas, .far, .fal, .fab {
+        font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+      }
+    </style><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-gradient-to-br from-[#F7CBB2] to-[#D4EFE8] min-h-screen font-sans">
+    
+    <!-- Top Header -->
+    <header id="header" class="flex items-center justify-between p-4 pt-12">
+        <button id="back-btn" class="w-10 h-10 bg-warm-white rounded-full flex items-center justify-center shadow-sm border border-border-color">
+            <i class="fas fa-chevron-left text-dark-blue text-lg"></i>
+        </button>
+        <h1 class="text-xl font-bold text-dark-blue">Ick List</h1>
+        <div class="w-10 h-10"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="ick-list-main" class="px-4 pb-24">
+        
+        <!-- Helper Text -->
+        <section id="helper-text-section" class="mb-6">
+            <p class="text-gray-600 text-center px-4 leading-relaxed">
+                Icks are things your ex did that made you feel unattracted to them. Writing them down can help you move forward.
+            </p>
+        </section>
+
+        <!-- Add New Ick -->
+        <section id="add-ick-section" class="bg-warm-white rounded-3xl p-4 mb-6 shadow-sm border border-border-color">
+            <div class="flex items-center space-x-3">
+                <input type="text" id="ick-input" placeholder="Write an ick…" class="flex-1 bg-transparent text-dark-blue placeholder-gray-400 text-base focus:outline-none" maxlength="150">
+                <button id="add-ick-btn" class="bg-gradient-to-r from-melon to-tangerine text-white px-6 py-3 rounded-full font-semibold text-sm shadow-lg hover:shadow-xl transition-all duration-200">
+                    Add
+                </button>
+            </div>
+        </section>
+
+        <!-- Ick List -->
+        <section id="ick-list-section">
+            <div id="ick-items-container" class="space-y-4">
+                <!-- Dynamic ick items will be inserted here -->
+            </div>
+            
+            <!-- Empty State -->
+            <div id="empty-state" class="text-center py-16 hidden">
+                <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-list text-gray-400 text-2xl"></i>
+                </div>
+                <p class="text-gray-500 text-lg font-medium mb-2">No icks added yet</p>
+                <p class="text-gray-400 text-sm">Add your first ick to start your list.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-20 left-1/2 transform -translate-x-1/2 bg-dark-blue text-white px-6 py-3 rounded-full shadow-lg z-50 opacity-0 transition-all duration-300">
+        <span id="toast-message">Added</span>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="fixed bottom-4 left-4 right-4 bg-dock-bg rounded-2xl px-2 py-3 shadow-xl">
+        <div class="flex items-center justify-around">
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-home text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Home</span>
+            </button>
+            <button class="nav-item active flex flex-col items-center py-2 px-4 rounded-xl">
+                <i class="fas fa-tasks text-accent-green text-lg mb-1"></i>
+                <span class="text-xs text-accent-green font-medium">Tasks</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-users text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Community</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-book-open text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Resources</span>
+            </button>
+        </div>
+    </nav>
+
+    <script>
+        let ickList = [
+            "Always left dirty dishes in the sink",
+            "Never listened when I was talking about my day",
+            "Constantly checked their phone during dates",
+            "Made fun of things I was passionate about",
+            "Never said thank you or please"
+        ];
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            toastMessage.textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0');
+            }, 2000);
+        }
+
+        function createIckItem(text, index) {
+            return `
+                <div class="ick-item bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color" data-index="${index}">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-3 flex-1">
+                            <div class="w-2 h-8 bg-gray-300 rounded-full cursor-grab drag-handle">
+                                <div class="w-full h-full bg-gradient-to-b from-gray-400 to-gray-300 rounded-full"></div>
+                            </div>
+                            <p class="text-dark-blue text-base flex-1 leading-relaxed max-w-[250px]">${text}</p>
+                        </div>
+                        <button class="delete-btn w-10 h-10 bg-alert-red bg-opacity-10 rounded-full flex items-center justify-center hover:bg-opacity-20 transition-colors duration-200" data-index="${index}">
+                            <i class="fas fa-trash text-alert-red text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderIckList() {
+            const container = document.getElementById('ick-items-container');
+            const emptyState = document.getElementById('empty-state');
+            
+            if (ickList.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+                container.innerHTML = ickList.map((ick, index) => createIckItem(ick, index)).join('');
+                
+                // Add delete event listeners
+                document.querySelectorAll('.delete-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        const index = parseInt(this.dataset.index);
+                        ickList.splice(index, 1);
+                        renderIckList();
+                        showToast('Removed');
+                    });
+                });
+            }
+        }
+
+        function addIck() {
+            const input = document.getElementById('ick-input');
+            const text = input.value.trim();
+            
+            if (text) {
+                ickList.push(text);
+                input.value = '';
+                renderIckList();
+                showToast('Added');
+            }
+        }
+
+        // Event listeners
+        document.getElementById('add-ick-btn').addEventListener('click', addIck);
+
+        document.getElementById('ick-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                addIck();
+            }
+        });
+
+        document.getElementById('back-btn').addEventListener('click', function() {
+            window.history.back();
+        });
+
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Initialize
+        renderIckList();
+    </script>
+
+
+</body></html>

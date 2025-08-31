@@ -29,6 +29,24 @@
         <attribute name="lastEditedDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
         <attribute name="tags" optional="YES" attributeType="String"/>
     </entity>
+    <entity name="KickListItem" representedClassName="KickListItem" syncable="YES" codeGenerationType="class">
+        <attribute name="content" optional="YES" attributeType="String"/>
+        <attribute name="createdDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+        <attribute name="isCompleted" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="order" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+    </entity>
+    <entity name="Milestone" representedClassName="Milestone" syncable="YES" codeGenerationType="class">
+        <attribute name="daysRequired" optional="YES" attributeType="Integer 32" defaultValueString="0" usesScalarValueType="YES"/>
+        <attribute name="icon" optional="YES" attributeType="String"/>
+        <attribute name="isUnlocked" optional="YES" attributeType="Boolean" defaultValueString="NO" usesScalarValueType="YES"/>
+        <attribute name="title" optional="YES" attributeType="String"/>
+        <attribute name="unlockDate" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
+    <entity name="ChatMessage" representedClassName="ChatMessage" syncable="YES" codeGenerationType="class">
+        <attribute name="content" optional="YES" attributeType="String"/>
+        <attribute name="isFromUser" optional="YES" attributeType="Boolean" defaultValueString="YES" usesScalarValueType="YES"/>
+        <attribute name="timestamp" optional="YES" attributeType="Date" usesScalarValueType="NO"/>
+    </entity>
     <elements>
         <element name="Item" positionX="-63" positionY="-18" width="128" height="44"/>
         <element name="Profile" positionX="-63" positionY="0" width="128" height="44"/>
@@ -36,5 +54,8 @@
         <element name="DailyPledge" positionX="-63" positionY="36" width="128" height="44"/>
         <element name="AppSettings" positionX="-63" positionY="54" width="128" height="44"/>
         <element name="JournalEntry" positionX="-63" positionY="72" width="128" height="44"/>
+        <element name="KickListItem" positionX="-63" positionY="90" width="128" height="44"/>
+        <element name="Milestone" positionX="-63" positionY="108" width="128" height="44"/>
+        <element name="ChatMessage" positionX="-63" positionY="126" width="128" height="44"/>
     </elements>
 </model>
