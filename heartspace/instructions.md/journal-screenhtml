@@ -1,0 +1,417 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "warm-white": "#FFFEFB",
+        "border-color": "#E7DDD4",
+        "melon": "#FFA08E",
+        "tangerine": "#F1A46D",
+        "sunflower": "#F4D767",
+        "pistachio": "#A5D8B1",
+        "lagoon": "#7BD1CC",
+        "dark-blue": "#1F3A47",
+        "dock-bg": "#121416",
+        "dock-text": "#F6F7F8",
+        "accent-green": "#BFF460",
+        "alert-red": "#FF6A7F"
+      },
+      "fontFamily": {
+        "humanist": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ],
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>::-webkit-scrollbar { display: none;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+      body {
+        font-family: 'Inter', sans-serif !important;
+      }
+      
+      /* Preserve Font Awesome icons */
+      .fa, .fas, .far, .fal, .fab {
+        font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+      }
+    </style><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-gradient-to-br from-[#F7CBB2] to-[#D4EFE8] min-h-screen font-sans">
+    
+    <!-- Top Header -->
+    <header id="header" class="flex items-center justify-between p-4 pt-12">
+        <button id="back-btn" class="w-10 h-10 bg-warm-white rounded-full flex items-center justify-center shadow-sm border border-border-color">
+            <i class="fas fa-arrow-left text-dark-blue text-lg"></i>
+        </button>
+        <h1 class="text-xl font-bold text-dark-blue">Journal</h1>
+        <button id="achievements-btn" class="w-10 h-10 bg-warm-white rounded-full flex items-center justify-center shadow-sm border border-border-color">
+            <i class="fas fa-trophy text-sunflower text-lg"></i>
+        </button>
+    </header>
+
+    <!-- Search Bar -->
+    <section id="search-section" class="px-4 mb-6">
+        <div class="relative">
+            <input type="text" id="search-input" placeholder="Search entries..." class="w-full bg-warm-white rounded-2xl py-3 px-4 pl-12 border border-border-color shadow-sm text-dark-blue placeholder-gray-500">
+            <i class="fas fa-search absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+        </div>
+    </section>
+
+    <!-- Utility Cards -->
+    <section id="utility-cards" class="px-4 mb-6">
+        <div class="grid grid-cols-2 gap-4">
+            <button id="kick-list-card" class="bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color">
+                <div class="w-10 h-10 bg-pistachio rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-check-circle text-white"></i>
+                </div>
+                <div class="text-sm font-semibold text-dark-blue">Kick List</div>
+                <div class="text-xs text-gray-600 mt-1">Recovery tasks</div>
+            </button>
+            
+            <button id="text-ex-card" class="bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color">
+                <div class="w-10 h-10 bg-tangerine rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-message text-white"></i>
+                </div>
+                <div class="text-sm font-semibold text-dark-blue">Text My Ex</div>
+                <div class="text-xs text-gray-600 mt-1">Safe simulator</div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main id="main-journal" class="px-4 pb-24">
+        
+        <!-- Journal Entries List -->
+        <section id="entries-section" class="space-y-4 mb-6">
+            
+            <!-- Entry 1 -->
+            <div id="entry-1" class="bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="text-sm font-semibold text-dark-blue">Mon 24 Aug</div>
+                    <div class="text-xs text-gray-500">2:30 PM</div>
+                </div>
+                <p class="text-sm text-gray-700 line-clamp-2">Had a really tough moment today when I saw their favorite coffee shop. But I walked past it and felt proud of myself for not going in...</p>
+                <div class="flex items-center justify-between mt-3">
+                    <div class="flex space-x-2">
+                        <span class="bg-pistachio bg-opacity-20 text-pistachio text-xs px-2 py-1 rounded-full">progress</span>
+                        <span class="bg-sunflower bg-opacity-20 text-sunflower text-xs px-2 py-1 rounded-full">strength</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Entry 2 -->
+            <div id="entry-2" class="bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="text-sm font-semibold text-dark-blue">Sun 23 Aug</div>
+                    <div class="text-xs text-gray-500">9:15 AM</div>
+                </div>
+                <p class="text-sm text-gray-700 line-clamp-2">Morning reflection: I'm learning to enjoy my own company again. Made breakfast just for me and actually enjoyed the quiet...</p>
+                <div class="flex items-center justify-between mt-3">
+                    <div class="flex space-x-2">
+                        <span class="bg-lagoon bg-opacity-20 text-lagoon text-xs px-2 py-1 rounded-full">morning</span>
+                        <span class="bg-melon bg-opacity-20 text-melon text-xs px-2 py-1 rounded-full">self-care</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Entry 3 -->
+            <div id="entry-3" class="bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="text-sm font-semibold text-dark-blue">Fri 21 Aug</div>
+                    <div class="text-xs text-gray-500">7:45 PM</div>
+                </div>
+                <p class="text-sm text-gray-700 line-clamp-2">Feeling grateful today. Called my sister and we talked for hours. It's nice to remember I have people who care about me...</p>
+                <div class="flex items-center justify-between mt-3">
+                    <div class="flex space-x-2">
+                        <span class="bg-sunflower bg-opacity-20 text-sunflower text-xs px-2 py-1 rounded-full">gratitude</span>
+                        <span class="bg-pistachio bg-opacity-20 text-pistachio text-xs px-2 py-1 rounded-full">family</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                </div>
+            </div>
+
+            <!-- Entry 4 -->
+            <div id="entry-4" class="bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="text-sm font-semibold text-dark-blue">Wed 19 Aug</div>
+                    <div class="text-xs text-gray-500">11:20 PM</div>
+                </div>
+                <p class="text-sm text-gray-700 line-clamp-2">Late night thoughts. Sometimes I still miss what we had, but I'm starting to miss who I was before more...</p>
+                <div class="flex items-center justify-between mt-3">
+                    <div class="flex space-x-2">
+                        <span class="bg-tangerine bg-opacity-20 text-tangerine text-xs px-2 py-1 rounded-full">reflection</span>
+                        <span class="bg-lagoon bg-opacity-20 text-lagoon text-xs px-2 py-1 rounded-full">growth</span>
+                    </div>
+                    <i class="fas fa-chevron-right text-gray-400 text-xs"></i>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- New Entry Button -->
+        <section id="new-entry-section">
+            <button id="new-entry-btn" class="w-full bg-gradient-to-r from-pistachio to-lagoon text-white font-semibold py-4 rounded-2xl shadow-lg">
+                <div class="flex items-center justify-center space-x-3">
+                    <i class="fas fa-plus text-xl"></i>
+                    <span class="text-lg">New Entry</span>
+                </div>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="fixed bottom-4 left-4 right-4 bg-dock-bg rounded-2xl px-2 py-3 shadow-xl">
+        <div class="flex items-center justify-around">
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-home text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Home</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-tasks text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Tasks</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-users text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Community</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-book-open text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Resources</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Text My Ex Modal -->
+    <div id="text-ex-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="absolute bottom-0 left-0 right-0 bg-warm-white rounded-t-3xl h-4/5">
+            <div class="flex justify-between items-center p-4 border-b border-border-color">
+                <h2 class="text-xl font-bold text-dark-blue">Text My Ex (Simulator)</h2>
+                <button id="close-text-ex" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                    <i class="fas fa-times text-gray-600"></i>
+                </button>
+            </div>
+            
+            <div id="chat-messages" class="p-4 h-full overflow-y-auto pb-20">
+                <div class="space-y-4">
+                    <div class="flex justify-start">
+                        <div class="bg-gray-200 rounded-2xl rounded-bl-md p-3 max-w-xs">
+                            <p class="text-sm text-gray-800">Hey, can we talk?</p>
+                            <div class="text-xs text-gray-500 mt-1">You</div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-end">
+                        <div class="bg-gradient-to-r from-pistachio to-lagoon rounded-2xl rounded-br-md p-3 max-w-xs">
+                            <p class="text-sm text-white">I think it's better if we don't talk right now. I need space to heal.</p>
+                            <div class="text-xs text-white opacity-75 mt-1">Simulator</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-4 bg-warm-white border-t border-border-color">
+                <div class="flex space-x-3">
+                    <input type="text" id="message-input" placeholder="Type your message..." class="flex-1 bg-gray-100 rounded-2xl py-3 px-4 text-sm">
+                    <button id="send-btn" class="bg-gradient-to-r from-pistachio to-lagoon text-white px-6 py-3 rounded-2xl">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Entry Modal -->
+    <div id="new-entry-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="absolute bottom-0 left-0 right-0 bg-warm-white rounded-t-3xl h-4/5">
+            <div class="flex justify-between items-center p-4 border-b border-border-color">
+                <button id="back-new-entry" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                    <i class="fas fa-arrow-left text-gray-600"></i>
+                </button>
+                <h2 class="text-xl font-bold text-dark-blue">New Entry</h2>
+                <button id="save-entry" class="text-pistachio font-semibold">Save</button>
+            </div>
+            
+            <div class="p-4 h-full">
+                <textarea id="entry-textarea" placeholder="Write about what's on your mind..." class="w-full h-3/4 bg-gray-50 rounded-2xl p-4 text-sm border border-border-color resize-none"></textarea>
+                
+                <div class="mt-4">
+                    <div id="save-status" class="text-xs text-gray-500 mb-4 hidden">Saved automatically</div>
+                    <button id="save-entry-btn" class="w-full bg-gradient-to-r from-pistachio to-lagoon text-white font-semibold py-4 rounded-2xl shadow-lg">
+                        <span class="text-lg">Save Entry</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Search functionality
+        document.getElementById('search-input').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const entries = document.querySelectorAll('[id^="entry-"]');
+            
+            entries.forEach(entry => {
+                const text = entry.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    entry.style.display = 'block';
+                } else {
+                    entry.style.display = 'none';
+                }
+            });
+        });
+
+        // Text My Ex modal functionality
+        document.getElementById('text-ex-card').addEventListener('click', function() {
+            document.getElementById('text-ex-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('close-text-ex').addEventListener('click', function() {
+            document.getElementById('text-ex-modal').classList.add('hidden');
+        });
+
+        // New Entry modal functionality
+        document.getElementById('new-entry-btn').addEventListener('click', function() {
+            document.getElementById('new-entry-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('back-new-entry').addEventListener('click', function() {
+            document.getElementById('new-entry-modal').classList.add('hidden');
+        });
+
+        // Save entry functionality
+        document.getElementById('save-entry-btn').addEventListener('click', function() {
+            const textarea = document.getElementById('entry-textarea');
+            if (textarea.value.trim()) {
+                document.getElementById('save-status').classList.remove('hidden');
+                setTimeout(() => {
+                    document.getElementById('new-entry-modal').classList.add('hidden');
+                    textarea.value = '';
+                    document.getElementById('save-status').classList.add('hidden');
+                }, 1000);
+            }
+        });
+
+        // Auto-save functionality
+        let saveTimeout;
+        document.getElementById('entry-textarea').addEventListener('input', function() {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                if (this.value.trim()) {
+                    document.getElementById('save-status').classList.remove('hidden');
+                    setTimeout(() => {
+                        document.getElementById('save-status').classList.add('hidden');
+                    }, 2000);
+                }
+            }, 2000);
+        });
+
+        // Entry click handlers
+        document.querySelectorAll('[id^="entry-"]').forEach(entry => {
+            entry.addEventListener('click', function() {
+                alert('Opening entry details...');
+            });
+        });
+
+        // Kick List card handler
+        document.getElementById('kick-list-card').addEventListener('click', function() {
+            alert('Opening Kick List...');
+        });
+
+        // Back button handler
+        document.getElementById('back-btn').addEventListener('click', function() {
+            window.history.back();
+        });
+
+        // Send message functionality
+        document.getElementById('send-btn').addEventListener('click', function() {
+            const messageInput = document.getElementById('message-input');
+            const message = messageInput.value.trim();
+            
+            if (message) {
+                const chatMessages = document.getElementById('chat-messages').querySelector('.space-y-4');
+                
+                // Add user message
+                const userMessage = document.createElement('div');
+                userMessage.className = 'flex justify-start';
+                userMessage.innerHTML = `
+                    <div class="bg-gray-200 rounded-2xl rounded-bl-md p-3 max-w-xs">
+                        <p class="text-sm text-gray-800">${message}</p>
+                        <div class="text-xs text-gray-500 mt-1">You</div>
+                    </div>
+                `;
+                chatMessages.appendChild(userMessage);
+                
+                // Simulate response
+                setTimeout(() => {
+                    const responses = [
+                        "I understand you want to talk, but I need time to heal.",
+                        "This isn't healthy for either of us right now.",
+                        "Please respect my need for space.",
+                        "I'm focusing on myself right now.",
+                        "Maybe someday, but not today."
+                    ];
+                    
+                    const simResponse = document.createElement('div');
+                    simResponse.className = 'flex justify-end';
+                    simResponse.innerHTML = `
+                        <div class="bg-gradient-to-r from-pistachio to-lagoon rounded-2xl rounded-br-md p-3 max-w-xs">
+                            <p class="text-sm text-white">${responses[Math.floor(Math.random() * responses.length)]}</p>
+                            <div class="text-xs text-white opacity-75 mt-1">Simulator</div>
+                        </div>
+                    `;
+                    chatMessages.appendChild(simResponse);
+                    
+                    // Scroll to bottom
+                    document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+                }, 1000);
+                
+                messageInput.value = '';
+                
+                // Scroll to bottom
+                document.getElementById('chat-messages').scrollTop = document.getElementById('chat-messages').scrollHeight;
+            }
+        });
+
+        // Enter key to send message
+        document.getElementById('message-input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                document.getElementById('send-btn').click();
+            }
+        });
+    </script>
+
+
+</body></html>

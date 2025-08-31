@@ -13,6 +13,11 @@
 		16E2FF172E63749A00CDD124 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 16E2FF162E63749A00CDD124 /* Preview Assets.xcassets */; };
 		16E2FF192E63749A00CDD124 /* Persistence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E2FF182E63749A00CDD124 /* Persistence.swift */; };
 		16E2FF1C2E63749A00CDD124 /* heartspace.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 16E2FF1A2E63749A00CDD124 /* heartspace.xcdatamodeld */; };
+		16E2FF252E63879300CDD124 /* AchievementsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E2FF222E63879300CDD124 /* AchievementsView.swift */; };
+		16E2FF262E63879300CDD124 /* DataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E2FF232E63879300CDD124 /* DataManager.swift */; };
+		16E2FF272E63879300CDD124 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E2FF242E63879300CDD124 /* SettingsView.swift */; };
+		16E2FF2A2E639E3D00CDD124 /* JournalListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E2FF282E639E3D00CDD124 /* JournalListView.swift */; };
+		16E2FF2B2E639E3D00CDD124 /* JournalEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16E2FF292E639E3D00CDD124 /* JournalEntryView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -23,6 +28,11 @@
 		16E2FF162E63749A00CDD124 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		16E2FF182E63749A00CDD124 /* Persistence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Persistence.swift; sourceTree = "<group>"; };
 		16E2FF1B2E63749A00CDD124 /* heartspace.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = heartspace.xcdatamodel; sourceTree = "<group>"; };
+		16E2FF222E63879300CDD124 /* AchievementsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AchievementsView.swift; sourceTree = "<group>"; };
+		16E2FF232E63879300CDD124 /* DataManager.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = DataManager.swift; sourceTree = "<group>"; };
+		16E2FF242E63879300CDD124 /* SettingsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		16E2FF282E639E3D00CDD124 /* JournalListView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JournalListView.swift; sourceTree = "<group>"; };
+		16E2FF292E639E3D00CDD124 /* JournalEntryView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = JournalEntryView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -55,6 +65,11 @@
 		16E2FF0E2E63749800CDD124 /* heartspace */ = {
 			isa = PBXGroup;
 			children = (
+				16E2FF292E639E3D00CDD124 /* JournalEntryView.swift */,
+				16E2FF282E639E3D00CDD124 /* JournalListView.swift */,
+				16E2FF222E63879300CDD124 /* AchievementsView.swift */,
+				16E2FF232E63879300CDD124 /* DataManager.swift */,
+				16E2FF242E63879300CDD124 /* SettingsView.swift */,
 				16E2FF0F2E63749800CDD124 /* heartspaceApp.swift */,
 				16E2FF112E63749800CDD124 /* ContentView.swift */,
 				16E2FF132E63749A00CDD124 /* Assets.xcassets */,
@@ -143,8 +158,13 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				16E2FF272E63879300CDD124 /* SettingsView.swift in Sources */,
 				16E2FF192E63749A00CDD124 /* Persistence.swift in Sources */,
+				16E2FF2A2E639E3D00CDD124 /* JournalListView.swift in Sources */,
+				16E2FF262E63879300CDD124 /* DataManager.swift in Sources */,
 				16E2FF122E63749800CDD124 /* ContentView.swift in Sources */,
+				16E2FF252E63879300CDD124 /* AchievementsView.swift in Sources */,
+				16E2FF2B2E639E3D00CDD124 /* JournalEntryView.swift in Sources */,
 				16E2FF102E63749800CDD124 /* heartspaceApp.swift in Sources */,
 				16E2FF1C2E63749A00CDD124 /* heartspace.xcdatamodeld in Sources */,
 			);

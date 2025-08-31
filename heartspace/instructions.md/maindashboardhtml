@@ -1,0 +1,299 @@
+<html><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>tailwind.config = {
+  "theme": {
+    "extend": {
+      "colors": {
+        "warm-white": "#FFFEFB",
+        "border-color": "#E7DDD4",
+        "melon": "#FFA08E",
+        "tangerine": "#F1A46D",
+        "sunflower": "#F4D767",
+        "pistachio": "#A5D8B1",
+        "lagoon": "#7BD1CC",
+        "dark-blue": "#1F3A47",
+        "dock-bg": "#121416",
+        "dock-text": "#F6F7F8",
+        "accent-green": "#BFF460",
+        "alert-red": "#FF6A7F"
+      },
+      "fontFamily": {
+        "humanist": [
+          "Inter",
+          "system-ui",
+          "sans-serif"
+        ],
+        "sans": [
+          "Inter",
+          "sans-serif"
+        ]
+      }
+    }
+  }
+};</script>
+    <script> window.FontAwesomeConfig = { autoReplaceSvg: 'nest'};</script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    
+    <style>::-webkit-scrollbar { display: none;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&amp;display=swap"><style>
+      body {
+        font-family: 'Inter', sans-serif !important;
+      }
+      
+      /* Preserve Font Awesome icons */
+      .fa, .fas, .far, .fal, .fab {
+        font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+      }
+    </style><style>
+  .highlighted-section {
+    outline: 2px solid #3F20FB;
+    background-color: rgba(63, 32, 251, 0.1);
+  }
+
+  .edit-button {
+    position: absolute;
+    z-index: 1000;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+
+  html, body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  </style></head>
+<body class="bg-gradient-to-br from-[#F7CBB2] to-[#D4EFE8] min-h-screen font-sans">
+    
+    <!-- Top Header -->
+    <header id="header" class="flex items-center justify-between p-4 pt-12">
+        <button id="settings-btn" class="w-10 h-10 bg-warm-white rounded-full flex items-center justify-center shadow-sm border border-border-color">
+            <i class="fas fa-cog text-dark-blue text-lg"></i>
+        </button>
+        <h1 class="text-xl font-bold text-dark-blue">Move On</h1>
+        <button id="achievements-btn" class="w-10 h-10 bg-warm-white rounded-full flex items-center justify-center shadow-sm border border-border-color">
+            <i class="fas fa-trophy text-sunflower text-lg"></i>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-dashboard" class="px-4 pb-24">
+        
+        <!-- No Contact Counter -->
+        <section id="counter-section" class="bg-warm-white rounded-3xl p-6 mb-6 shadow-sm border border-border-color">
+            <div class="text-center">
+                <h2 class="text-lg font-medium text-dark-blue mb-2">No Contact Streak</h2>
+                <div id="counter-display" class="mb-4">
+                    <div class="text-5xl font-bold text-dark-blue mb-2">47</div>
+                    <div class="text-sm text-gray-600 mb-2">Days</div>
+                    <div class="text-2xl font-semibold text-dark-blue">12:34:27</div>
+                </div>
+                <div class="bg-gradient-to-r from-pistachio to-lagoon h-2 rounded-full mb-3">
+                    <div class="bg-accent-green h-2 rounded-full w-3/4"></div>
+                </div>
+                <p class="text-sm text-gray-700 font-medium">You're doing amazing! Keep going strong 💪</p>
+            </div>
+        </section>
+
+        <!-- Progress Bar -->
+        <section id="progress-section" class="bg-warm-white rounded-3xl p-6 mb-6 shadow-sm border border-border-color">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-semibold text-dark-blue">Moving On Progress</h3>
+                <span class="text-2xl font-bold text-melon">68%</span>
+            </div>
+            <div class="bg-gray-200 h-3 rounded-full mb-2">
+                <div class="bg-gradient-to-r from-melon to-tangerine h-3 rounded-full w-2/3"></div>
+            </div>
+            <p class="text-sm text-gray-600">Healing Phase - You're making great progress</p>
+        </section>
+
+        <!-- Remember Why Card -->
+        <section id="remember-why-card" class="bg-warm-white rounded-3xl p-6 mb-6 shadow-sm border border-border-color">
+            <div class="flex items-start space-x-4">
+                <div class="w-12 h-12 bg-sunflower rounded-full flex items-center justify-center">
+                    <i class="fas fa-heart text-white text-lg"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="text-lg font-semibold text-dark-blue mb-2">Remember Why You Started</h3>
+                    <p class="text-sm text-gray-600 mb-3">Reflect on your reasons for this journey</p>
+                    <button class="text-melon font-medium text-sm">View Reasons →</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Action Buttons -->
+        <section id="action-buttons" class="grid grid-cols-2 gap-4 mb-6">
+            <button id="support-btn" class="bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color">
+                <div class="w-10 h-10 bg-lagoon rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-comments text-white"></i>
+                </div>
+                <div class="text-sm font-semibold text-dark-blue">Support</div>
+            </button>
+            
+            <button id="journal-btn" class="bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color">
+                <div class="w-10 h-10 bg-pistachio rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-book text-white"></i>
+                </div>
+                <div class="text-sm font-semibold text-dark-blue">Journal</div>
+            </button>
+        </section>
+
+        <!-- Text My Ex & Ick List Buttons -->
+        <section id="tool-buttons" class="grid grid-cols-2 gap-4 mb-6">
+            <button id="text-ex-btn" class="bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color">
+                <div class="w-10 h-10 bg-tangerine rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-message text-white"></i>
+                </div>
+                <div class="text-sm font-semibold text-dark-blue">Text My Ex</div>
+            </button>
+            
+            <button id="ick-list-btn" class="bg-warm-white rounded-2xl p-4 shadow-sm border border-border-color">
+                <div class="w-10 h-10 bg-melon rounded-full flex items-center justify-center mx-auto mb-3">
+                    <i class="fas fa-list text-white"></i>
+                </div>
+                <div class="text-sm font-semibold text-dark-blue">Ick List</div>
+            </button>
+        </section>
+
+        <!-- Soothe Button -->
+        <section id="soothe-section" class="mb-6">
+            <button id="soothe-btn" class="w-full bg-gradient-to-r from-pistachio to-lagoon text-white font-semibold py-4 rounded-2xl shadow-lg">
+                <div class="flex items-center justify-center space-x-3">
+                    <i class="fas fa-spa text-xl"></i>
+                    <span class="text-lg">Soothe Me</span>
+                </div>
+            </button>
+        </section>
+
+        <!-- Emergency Support Button -->
+        <section id="emergency-section">
+            <button id="emergency-btn" class="w-full bg-alert-red text-white font-bold py-4 rounded-2xl shadow-lg">
+                <div class="flex items-center justify-center space-x-3">
+                    <i class="fas fa-exclamation-triangle text-xl"></i>
+                    <span class="text-lg">Emergency Support</span>
+                </div>
+            </button>
+        </section>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav id="bottom-nav" class="fixed bottom-4 left-4 right-4 bg-dock-bg rounded-2xl px-2 py-3 shadow-xl">
+        <div class="flex items-center justify-around">
+            <button class="nav-item active flex flex-col items-center py-2 px-4 rounded-xl">
+                <i class="fas fa-home text-accent-green text-lg mb-1"></i>
+                <span class="text-xs text-accent-green font-medium">Home</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-tasks text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Tasks</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-users text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Community</span>
+            </button>
+            <button class="nav-item flex flex-col items-center py-2 px-4">
+                <i class="fas fa-book-open text-dock-text text-lg mb-1"></i>
+                <span class="text-xs text-dock-text">Resources</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Soothe Modal (Hidden by default) -->
+    <div id="soothe-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="absolute bottom-0 left-0 right-0 bg-warm-white rounded-t-3xl p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-bold text-dark-blue">Soothe Yourself</h2>
+                <button id="close-soothe" class="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center">
+                    <i class="fas fa-times text-gray-600"></i>
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-2 gap-4">
+                <button class="soothe-option bg-gradient-to-br from-pistachio to-lagoon text-white p-4 rounded-2xl">
+                    <i class="fas fa-lungs text-2xl mb-2"></i>
+                    <div class="text-sm font-semibold">Breathe</div>
+                </button>
+                
+                <button class="soothe-option bg-gradient-to-br from-tangerine to-melon text-white p-4 rounded-2xl">
+                    <i class="fas fa-eye text-2xl mb-2"></i>
+                    <div class="text-sm font-semibold">Ground</div>
+                </button>
+                
+                <button class="soothe-option bg-gradient-to-br from-sunflower to-tangerine text-white p-4 rounded-2xl">
+                    <i class="fas fa-heart text-2xl mb-2"></i>
+                    <div class="text-sm font-semibold">Affirmation</div>
+                </button>
+                
+                <button class="soothe-option bg-gradient-to-br from-melon to-alert-red text-white p-4 rounded-2xl">
+                    <i class="fas fa-lightbulb text-2xl mb-2"></i>
+                    <div class="text-sm font-semibold">Quick Tip</div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Counter animation
+        function updateCounter() {
+            const now = new Date();
+            const startDate = new Date('2024-06-10T00:00:00');
+            const diff = now - startDate;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.querySelector('#counter-display .text-5xl').textContent = days;
+            document.querySelector('#counter-display .text-2xl').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+        
+        setInterval(updateCounter, 1000);
+        updateCounter();
+
+        // Soothe modal functionality
+        document.getElementById('soothe-btn').addEventListener('click', function() {
+            document.getElementById('soothe-modal').classList.remove('hidden');
+        });
+
+        document.getElementById('close-soothe').addEventListener('click', function() {
+            document.getElementById('soothe-modal').classList.add('hidden');
+        });
+
+        // Navigation functionality
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Button click handlers
+        document.getElementById('emergency-btn').addEventListener('click', function() {
+            alert('Emergency Support - Connecting you to help resources...');
+        });
+
+        document.getElementById('support-btn').addEventListener('click', function() {
+            alert('Opening AI Chat Support...');
+        });
+
+        document.getElementById('journal-btn').addEventListener('click', function() {
+            alert('Opening Journal...');
+        });
+
+        document.getElementById('text-ex-btn').addEventListener('click', function() {
+            alert('Opening Text My Ex simulator...');
+        });
+
+        document.getElementById('ick-list-btn').addEventListener('click', function() {
+            alert('Opening Ick List...');
+        });
+    </script>
+
+
+</body></html>

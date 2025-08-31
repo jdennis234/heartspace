@@ -1,0 +1,19 @@
+{
+	"name": "xcode build server",
+	"version": "0.2",
+	"bspVersion": "2.0",
+	"languages": [
+		"c",
+		"cpp",
+		"objective-c",
+		"objective-cpp",
+		"swift"
+	],
+	"argv": [
+		"/opt/homebrew/bin/xcode-build-server"
+	],
+	"workspace": "/Users/jacob/Desktop/heartspace/heartspace.xcodeproj/project.xcworkspace",
+	"build_root": "/Users/jacob/Library/Developer/Xcode/DerivedData/heartspace-digqlbwczgigydaffmycfytqbetm",
+	"scheme": "heartspace",
+	"kind": "xcode"
+}
