@@ -34,7 +34,8 @@ struct IckListView: View {
                 endPoint: .bottomTrailing
             )
             .ignoresSafeArea()
-            
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+
             VStack(spacing: 0) {
                 // Top Header
                 HStack {

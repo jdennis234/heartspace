@@ -246,6 +246,21 @@ class DataManager: ObservableObject {
         loadJournalEntries()
     }
     
+    func clearAllJournalEntries() {
+        let context = persistenceController.container.viewContext
+        
+        let request: NSFetchRequest<NSFetchRequestResult> = JournalEntry.fetchRequest()
+        let deleteRequest = NSBatchDeleteRequest(fetchRequest: request)
+        
+        do {
+            try context.execute(deleteRequest)
+            saveContext()
+            loadJournalEntries()
+        } catch {
+            print("Error clearing journal entries: \(error)")
+        }
+    }
+    
     func searchJournalEntries(query: String) -> [JournalEntry] {
         if query.isEmpty {
             return journalEntries
@@ -398,7 +413,7 @@ class DataManager: ObservableObject {
     }
     
     // MARK: - Private Methods
-    private func loadData() {
+    func loadData() {
         let context = persistenceController.container.viewContext
         
         // Load Profile
@@ -434,11 +449,16 @@ class DataManager: ObservableObject {
             print("Error loading app settings: \(error)")
         }
         
+        // Create default noContact if none exists
+        if noContact == nil {
+            createNoContact(startDate: Date())
+        }
+
         // Create default settings if none exist
         if appSettings == nil {
             createDefaultSettings()
         }
-        
+
         // Load Journal Entries
         loadJournalEntries()
         

@@ -15,6 +15,7 @@ struct JournalListView: View {
     @State private var showKickList = false
     @State private var showTextMyEx = false
     @State private var selectedEntry: JournalEntry?
+    var onDismiss: (() -> Void)? = nil
     
     var filteredEntries: [JournalEntry] {
         dataManager.searchJournalEntries(query: searchText)
@@ -32,13 +33,18 @@ struct JournalListView: View {
                 endPoint: .bottomTrailing
             )
             .ignoresSafeArea()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
             
             VStack(spacing: 0) {
                 // Top Header
                 VStack(spacing: 0) {
                     HStack {
                         Button(action: {
-                            dismiss()
+                            if let onDismiss = onDismiss {
+                                onDismiss()
+                            } else {
+                                dismiss()
+                            }
                         }) {
                             Image(systemName: "arrow.left")
                                 .font(.title2)

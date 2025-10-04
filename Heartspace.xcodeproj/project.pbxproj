@@ -95,7 +95,7 @@
 				16E2FF1A2E63749A00CDD124 /* heartspace.xcdatamodeld */,
 				16E2FF152E63749A00CDD124 /* Preview Content */,
 			);
-			path = heartspace;
+			path = Heartspace;
 			sourceTree = "<group>";
 		};
 		16E2FF152E63749A00CDD124 /* Preview Content */ = {
